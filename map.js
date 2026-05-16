@@ -1,5 +1,5 @@
-import mapboxgl from 'https://cdn.jsdelivr.net/npm/[email protected]/+esm';
-import * as d3 from 'https://cdn.jsdelivr.net/npm/[email protected]/+esm';
+import mapboxgl from 'https://cdn.jsdelivr.net/npm/mapbox-gl@2.15.0/+esm';
+import * as d3 from 'https://cdn.jsdelivr.net/npm/d3@7/+esm';
 
 mapboxgl.accessToken = 'pk.eyJ1Ijoic29oYW4tc2hpbmdhZGUtdWNzZCIsImEiOiJjbXA3dWR0MGowN3BjMnNweGE5eHh3YWZjIn0.pTJrfmvlGNMFDiyqU1BWbQ';
 
@@ -13,7 +13,7 @@ const map = new mapboxgl.Map({
 });
 
 function getCoords(station) {
-  const point = new mapboxgl.LngLat(+station.Long, +station.Lat);
+  const point = new mapboxgl.LngLat(+station.lon, +station.lat);
   const { x, y } = map.project(point);
   return { cx: x, cy: y };
 }
@@ -142,7 +142,7 @@ map.on('load', async () => {
       d3.select(this)
         .append('title')
         .text(
-          `${d.NAME}\n${d.totalTraffic} trips (${d.departures} departures, ${d.arrivals} arrivals)`,
+          `${d.name}\n${d.totalTraffic} trips (${d.departures} departures, ${d.arrivals} arrivals)`,
         );
     });
 
@@ -194,7 +194,7 @@ map.on('load', async () => {
         d3.select(this)
           .select('title')
           .text(
-            `${d.NAME}\n${d.totalTraffic} trips (${d.departures} departures, ${d.arrivals} arrivals)`,
+            `${d.name}\n${d.totalTraffic} trips (${d.departures} departures, ${d.arrivals} arrivals)`,
           );
       });
   }
